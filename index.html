@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lexiko & Mundus | Tu Dosis Diaria</title>
+    
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📖</text></svg>">
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo-container">
+            <span class="logo-text">✨ Lexiko & Mundus</span>
+        </div>
+        <div class="date-badge" id="current-date">Cargando fecha...</div>
+    </header>
+
+    <main class="dashboard-container">
+        
+        <section class="card">
+            <div class="card-header">
+                <span class="icon">📖</span>
+                <h2>Palabra del Día</h2>
+            </div>
+            <div class="card-body">
+                <h1 class="main-title" id="word-title">Serendipia</h1>
+                <p class="subtitle" id="word-type"><i>sustantivo femenino</i></p>
+                <p class="content-text" id="word-def">Hallazgo afortunado e inesperado que se produce cuando se está buscando otra cosa distinta.</p>
+                <div class="example-box" id="word-example">
+                    "El descubrimiento de la penicilina fue una pura serendipia."
+                </div>
+            </div>
+            <div class="card-footer">
+                <button class="btn" onclick="getRandomWord()">Siguiente Palabra</button>
+            </div>
+        </section>
+
+        <section class="card">
+            <div class="card-header">
+                <span class="icon">🌍</span>
+                <h2>Dato Random del Mundo</h2>
+            </div>
+            <div class="card-body">
+                <h1 class="main-title" id="fact-title">¿Sabías que...?</h1>
+                <p class="subtitle" id="fact-topic"><i>Geografía e Historia</i></p>
+                <p class="content-text" id="fact-body">El desierto del Sahara no es el más grande del mundo. El desierto más grande del planeta es la Antártida, ya que un desierto se define técnicamente por sus bajas precipitaciones.</p>
+                <div class="example-box" id="fact-extra">
+                    <strong>Dato extra:</strong> Solo el 25% del Sahara es arena; el resto son rocas y grava.
+                </div>
+            </div>
+            <div class="card-footer">
+                <button class="btn btn-secondary" onclick="getRandomFact()">Ver otro Dato Curioso</button>
+            </div>
+        </section>
+
+        <section class="card game-card">
+            <div class="card-header game-header">
+                <div class="header-main">
+                    <span class="icon">🎮</span>
+                    <h2>Desafío Léxico</h2>
+                </div>
+                <div class="tabs">
+                    <button class="tab-btn active" onclick="switchGame('quiz')">Test de Definición</button>
+                    <button class="tab-btn" onclick="switchGame('complete')">Completar Oración</button>
+                </div>
+            </div>
+
+            <div class="card-body">
+                <div id="game-quiz" class="game-wrapper">
+                    <p class="game-instruction">¿Cuál es la definición correcta para la siguiente palabra?</p>
+                    <h2 class="game-target" id="quiz-word">Efímero</h2>
+                    <div class="options-grid">
+                        <button class="option-btn" onclick="checkQuizAnswer(0)" id="opt0">Que causa un daño enorme.</button>
+                        <button class="option-btn" onclick="checkQuizAnswer(1)" id="opt1">Que dura por un período muy corto de tiempo.</button>
+                        <button class="option-btn" onclick="checkQuizAnswer(2)" id="opt2">Que no se puede borrar ni olvidar.</button>
+                    </div>
+                </div>
+
+                <div id="game-complete" class="game-wrapper hidden">
+                    <p class="game-instruction">Selecciona la palabra que le da sentido a la oración:</p>
+                    <h2 class="game-target sentence" id="complete-sentence">"El profesor dejó un legado _______________ en el corazón de sus alumnos."</h2>
+                    <div class="options-grid">
+                        <button class="option-btn" onclick="checkCompleteAnswer('Inmarcesible', this)">Inmarcesible</button>
+                        <button class="option-btn" onclick="checkCompleteAnswer('Nefelibata', this)">Nefelibata</button>
+                        <button class="option-btn" onclick="checkCompleteAnswer('Efímero', this)">Efímero</button>
+                    </div>
+                </div>
+
+                <p id="game-feedback" class="feedback-text"></p>
+            </div>
+
+            <div class="card-footer">
+                <button class="btn btn-dark" onclick="resetGames()">Siguiente Desafío</button>
+            </div>
+        </section>
+
+        <section class="card stats-card">
+            <div class="card-header">
+                <span class="icon">🏆</span>
+                <h2>Tu Progreso</h2>
+            </div>
+            <div class="card-body">
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <span class="stat-num">3</span>
+                        <span class="stat-label">Palabras Aprendidas</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-num">100%</span>
+                        <span class="stat-label">Aciertos Hoy</span>
+                    </div>
+                </div>
+                <div class="achievement-box">
+                    <span class="badge-icon">🥇</span>
+                    <div>
+                        <strong>Logro desbloqueado:</strong>
+                        <p style="font-size: 0.85rem; color: var(--text-muted); margin: 0;">Explorador Léxico (Nivel 1)</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Proyecto Integrado - Lenguaje de Marcas & JavaScript</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
